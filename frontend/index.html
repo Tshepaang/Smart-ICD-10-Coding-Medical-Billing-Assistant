@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ICD-10 Coding Assistant (Beginner)</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <header>
+    <h1>ICD-10 Coding Assistant</h1>
+    <p class="sub">• Flask + HTML/CSS/JS</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>1) Enter Clinical Note</h2>
+      <textarea id="note" placeholder="e.g., 68-year-old with cough, fever, chest infection → suspected pneumonia."></textarea>
+      <div class="row">
+        <div class="field">
+          <label>Age</label>
+          <input id="age" type="number" min="0" placeholder="e.g., 68"/>
+        </div>
+        <div class="field">
+          <label>Sex</label>
+          <select id="sex">
+            <option value="">—</option>
+            <option value="F">F</option>
+            <option value="M">M</option>
+            <option value="X">X</option>
+          </select>
+        </div>
+      </div>
+      <button id="btnSuggest">Suggest Codes</button>
+      <div id="suggestions"></div>
+    </section>
+
+    <section class="card">
+      <h2>2) Selected Diagnoses</h2>
+      <div id="chosen"></div>
+      <button id="btnValidate">Validate</button>
+      <div id="validation"></div>
+    </section>
+
+    <section class="card">
+      <h2>3) Billing Summary</h2>
+      <div class="row">
+        <div class="field">
+          <label>Payer</label>
+          <input id="payer" placeholder="PAYER"/>
+        </div>
+      </div>
+      <button id="btnBill">Generate Billing</button>
+      <div id="billing"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Educational demo. Replace toy data with licensed ICD‑10 SA and real payer schedules for production.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
